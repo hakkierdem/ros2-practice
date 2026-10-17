@@ -37,4 +37,9 @@ ament_target_dependencies(target_subscriber_node rclcpp geometry_msgs)
 install(TARGETS target_publisher_node target_subscriber_node
   DESTINATION lib/${PROJECT_NAME}
 )
+
+install(DIRECTORY launch
+  DESTINATION share/${PROJECT_NAME}
+)
+
 ament_package()
