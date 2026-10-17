@@ -11,7 +11,7 @@ find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
 
 add_executable(target_publisher_node
-        main.cpp
+        publisher_main.cpp
         src/target_publisher.cpp
 )
 
@@ -22,7 +22,19 @@ target_include_directories(target_publisher_node
 
 ament_target_dependencies(target_publisher_node rclcpp geometry_msgs)
 
-install(TARGETS target_publisher_node
+add_executable(target_subscriber_node
+        subscriber_main.cpp
+        src/target_subscriber.cpp
+)
+
+target_include_directories(target_subscriber_node
+        PRIVATE
+        include
+)
+
+ament_target_dependencies(target_subscriber_node rclcpp geometry_msgs)
+
+install(TARGETS target_publisher_node target_subscriber_node
   DESTINATION lib/${PROJECT_NAME}
 )
 ament_package()
