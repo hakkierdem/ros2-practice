@@ -11,8 +11,8 @@ void TargetPublisher :: publish_target() {
 
     auto message = geometry_msgs::msg::PoseStamped();
     message.header.stamp = this->now();
-    message.header.frame_id = "map";
-    message.pose.position.x = 0;
+    message.header.frame_id = "observer";
+    message.pose.position.x = 2;
     message.pose.position.y = 0;
     message.pose.position.z = 0;
     message.pose.orientation.w = 1.0;
