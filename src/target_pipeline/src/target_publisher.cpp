@@ -12,8 +12,8 @@ void TargetPublisher :: publish_target() {
     auto message = geometry_msgs::msg::PoseStamped();
     message.header.stamp = this->now();
     message.header.frame_id = "observer";
-    message.pose.position.x = 2;
-    message.pose.position.y = 0;
+    message.pose.position.x = 1;
+    message.pose.position.y = 2;
     message.pose.position.z = 0;
     message.pose.orientation.w = 1.0;
     //RCLCPP_INFO(this->get_logger(), "publishing pose:" << message);

@@ -36,8 +36,24 @@ target_include_directories(target_subscriber_node
 
 ament_target_dependencies(target_subscriber_node rclcpp geometry_msgs tf2_ros tf2_geometry_msgs)
 
-install(TARGETS target_publisher_node target_subscriber_node
-  DESTINATION lib/${PROJECT_NAME}
+
+add_executable(observer_tf2_broadcaster
+        observer_tf_main.cpp
+        src/observer_tf_broadcaster.cpp
+)
+
+target_include_directories(observer_tf2_broadcaster
+        PRIVATE
+        include
+)
+
+ament_target_dependencies(observer_tf2_broadcaster rclcpp geometry_msgs tf2_ros tf2_geometry_msgs)
+
+install(TARGETS
+        target_publisher_node
+        target_subscriber_node
+        observer_tf2_broadcaster
+        DESTINATION lib/${PROJECT_NAME}
 )
 
 install(DIRECTORY launch

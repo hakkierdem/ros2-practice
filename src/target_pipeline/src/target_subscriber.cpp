@@ -1,6 +1,7 @@
 #include "target_pipeline/target_subscriber.hpp"
 #include <tf2/exceptions.hpp>
 #include "tf2_geometry_msgs/tf2_geometry_msgs.hpp"
+#include "tf2/time.hpp"
 
 
 TargetSubscriber :: TargetSubscriber() :
@@ -40,7 +41,11 @@ void TargetSubscriber :: on_target(const geometry_msgs::msg::PoseStamped & msg) 
 
     try {
         auto transformed_msg =
-            tf_buffer_.transform(msg, expected_frame_id_);
+            tf_buffer_.transform(
+                msg,
+                expected_frame_id_,
+                tf2::durationFromSec(0.3)
+                );
 
         transformed_target_publisher_->publish(transformed_msg);
 

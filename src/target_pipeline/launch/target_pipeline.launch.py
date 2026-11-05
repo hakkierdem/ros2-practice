@@ -11,15 +11,8 @@ def generate_launch_description():
             package='target_pipeline',
             executable='target_subscriber_node', parameters=[{"expected_frame_id" : "map", "max_age_seconds" : 2.0}], output='screen'),
         launch_ros.actions.Node(
-            package='tf2_ros',
-            executable='static_transform_publisher',
-            arguments=[
-                '--frame-id', 'map',
-                '--child-frame-id', 'observer',
-                '--x', '4',
-                '--y', '2',
-                '--z', '0',
-                '--yaw', str(math.pi / 2),
-            ]
-        )
+            package='target_pipeline',
+            executable='observer_tf2_broadcaster',
+            output='screen'
+        ),
     ])
