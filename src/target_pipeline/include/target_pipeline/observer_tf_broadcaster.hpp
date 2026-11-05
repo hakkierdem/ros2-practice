@@ -19,7 +19,11 @@ private:
     std::unique_ptr<tf2_ros::TransformBroadcaster> transform_broadcaster_;
     rclcpp::TimerBase::SharedPtr broadcast_timer_;
 
-    double observer_x_ = 3.0;
+    rclcpp::Time start_time_;
+    rclcpp::Time previous_time_;
+
+    double x_ = 3.0;
+    double y_ = 1.0;
 };
 
 
