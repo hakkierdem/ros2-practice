@@ -23,7 +23,7 @@ target_include_directories(velocity_publisher
 ament_target_dependencies(velocity_publisher rclcpp geometry_msgs)
 
 
-install(DIRECTORY launch worlds
+install(DIRECTORY launch worlds maps config
         DESTINATION share/${PROJECT_NAME}
 )
 
